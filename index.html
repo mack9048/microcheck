@@ -419,15 +419,62 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (prefers-reduced-motion: reduce) { .road-steps::after { display: none; } }
 
 /* Club */
-.club { border-radius: 32px; padding: clamp(24px, 3.5vw, 44px); background: linear-gradient(130deg, #145c2c, #1e8a3a 55%, #3bb54a); color: #fff; display: grid; grid-template-columns: .9fr 1.4fr; gap: 28px; align-items: center; position: relative; overflow: hidden; }
-.club::before { content: ""; position: absolute; left: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.07); }
-.club > * { position: relative; }
+.club { border-radius: 32px; padding: clamp(24px, 3.5vw, 44px); background: linear-gradient(130deg, #145c2c, #1e8a3a 55%, #3bb54a); color: #fff; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; position: relative; overflow: hidden; }
+.club::before { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.club > * { position: relative; min-width: 0; }
 .club .launch { display: inline-flex; font: 600 .72rem/1 var(--font-head); letter-spacing: .08em; background: rgba(255,255,255,.18); padding: 7px 12px; border-radius: 999px; }
-.club h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 600; margin-top: 14px; }
-.club p { color: #d9f3df; margin-top: 12px; }
+.club-h { font: 600 clamp(1.8rem, 3.2vw, 2.6rem)/1.05 var(--font-display); letter-spacing: -0.035em; margin-top: 14px; }
+.club-l > p { color: #d9f3df; margin-top: 12px; max-width: 56ch; }
+.club-steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.club-steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); }
+.club-steps i { grid-row: span 2; width: 38px; height: 38px; border-radius: 12px; background: #fff; color: #1e8a3a; display: grid; place-items: center; font-style: normal; }
+.club-steps b { font: 600 .95rem/1.25 var(--font-head); }
+.club-steps span { font-size: .82rem; color: #d9f3df; }
 .club .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .club .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
 .club .btn-navy { background: #fff; color: #145c2c; box-shadow: none; }
+.club-r { display: flex; justify-content: center; }
+.app-phone { width: min(300px, 100%); border-radius: 36px; background: #0b2440; padding: 12px; box-shadow: 0 30px 60px rgba(0,30,10,.35); color: var(--ink); display: grid; gap: 10px; background-clip: padding-box; outline: 10px solid #0b2440; outline-offset: -1px; background: #f5f8fb; transform: rotate(-3deg); }
+.ap-top { display: flex; justify-content: space-between; align-items: center; font: 600 .7rem var(--font-head); color: var(--ink-2); padding: 2px 6px; }
+.ap-pill { width: 70px; height: 18px; border-radius: 999px; background: #0b2440; }
+.ap-head { padding: 0 6px; display: grid; } .ap-head small { font-size: .72rem; color: var(--green-deep); font-weight: 600; } .ap-head b { font: 600 1.15rem var(--font-display); }
+.ap-card { background: #fff; border-radius: 18px; padding: 12px; display: grid; gap: 6px; box-shadow: 0 4px 14px rgba(12,27,46,.06); }
+.ap-row { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; color: var(--ink-2); }
+.ap-good { font: 700 .74rem var(--font-head); color: var(--green-deep); background: var(--mint); padding: 3px 8px; border-radius: 999px; }
+.ap-chart { width: 100%; height: auto; }
+.ap-line { stroke-dasharray: 260; stroke-dashoffset: 260; animation: apDraw 2.2s .3s ease-out forwards; }
+@keyframes apDraw { to { stroke-dashoffset: 0; } }
+.ap-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.ap-nums div { background: var(--surface-2); border-radius: 10px; padding: 6px 2px; }
+.ap-nums small { display: block; font-size: .62rem; color: var(--ink-2); } .ap-nums b { font: 600 .95rem var(--font-display); }
+.ap-next, .ap-alert { background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: .78rem; }
+.ap-next i { width: 28px; height: 28px; border-radius: 9px; background: var(--sky); color: var(--blue-deep); display: grid; place-items: center; font-style: normal; flex: none; }
+.ap-next b, .ap-alert b { display: block; font: 600 .82rem var(--font-head); } .ap-next small, .ap-alert small { color: var(--ink-2); font-size: .72rem; }
+.ap-alert { display: grid; gap: 0; border-left: 4px solid var(--green); }
+.ap-sample { text-align: center; font-size: .62rem; color: var(--ink-2); }
+.sub-h { font: 600 1.3rem/1.2 var(--font-display); letter-spacing: -0.02em; margin-bottom: 14px; }
+.club-plans { margin-top: 28px; }
+.club-plans .tier { border: 1px solid var(--line); }
+.club-next { margin-top: 36px; }
+.club-next-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 14px; }
+.club-next-h .sub-h { margin: 0; } .club-next-h p { color: var(--ink-2); font-size: .92rem; max-width: 52ch; }
+.next-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.nc { position: relative; border-radius: 22px; padding: 18px; display: grid; gap: 10px; align-content: start; background: linear-gradient(165deg, color-mix(in srgb, var(--cf) 14%, #fff), #fff 70%); border: 1px solid color-mix(in srgb, var(--cf) 22%, #fff); }
+.nc i { width: 46px; height: 46px; border-radius: 14px; background: #fff; color: var(--cf); display: grid; place-items: center; font-style: normal; box-shadow: 0 6px 14px color-mix(in srgb, var(--cf) 15%, transparent); }
+.nc .soon { position: absolute; top: 16px; right: 16px; font: 600 .66rem/1 var(--font-head); letter-spacing: .06em; text-transform: uppercase; color: var(--cf); background: #fff; border: 1px solid color-mix(in srgb, var(--cf) 30%, #fff); padding: 5px 8px; border-radius: 999px; }
+.nc b { font: 600 1.05rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.nc p { font-size: .82rem; color: var(--ink-2); }
+.nc .btn { justify-self: start; margin-top: 4px; background: #fff; color: var(--cf); border-color: color-mix(in srgb, var(--cf) 35%, #fff); }
+.nc .btn:hover { background: var(--cf); color: #fff; }
+@media (max-width: 1100px) { .next-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .club { grid-template-columns: minmax(0, 1fr); } .app-phone { transform: none; } }
+@media (max-width: 640px) {
+  .club-steps { grid-template-columns: minmax(0, 1fr); }
+  .next-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; padding-bottom: 4px; }
+  .next-grid::-webkit-scrollbar { display: none; }
+  .nc { flex: 0 0 72%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-line { animation: none; stroke-dashoffset: 0; } }
 .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .tier { background: #fff; color: var(--ink); border-radius: 22px; padding: 20px; display: grid; gap: 6px; align-content: start; }
 .tier.pop { box-shadow: 0 0 0 3px #ffd166; }
@@ -934,18 +981,57 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
 <section class="sec" id="club" style="padding-top:0">
   <div class="wrap">
+    <div class="head2"><div><span class="kicker">MicroCheck clubs</span><h2>Join a club. We track your health with you.</h2><p>Each club is built around one condition. Regular home tests, all your results in the app, and trends that show whether you are improving.</p></div></div>
+
     <div class="club">
-      <div>
-        <span class="launch">WORLD DIABETES DAY · LAUNCHING 14 NOV</span>
-        <h2>MicroCheck Diabetic Care Club</h2>
-        <p>Three care plans for Type 1 and Type 2 diabetes, with regular home lab tests, nursing oversight and progress tracking.</p>
-        <div class="acts"><a class="btn btn-navy" href="https://wa.me/919020004000?text=I%20want%20to%20join%20the%20Diabetic%20Care%20Club" target="_blank" rel="noopener noreferrer">Join the club</a><a class="btn btn-ghost" href="tel:+919020004000">Talk to us</a></div>
+      <div class="club-l">
+        <span class="launch">NOW OPEN · DIABETES</span>
+        <h3 class="club-h">Diabetic Care Club</h3>
+        <p>For people with Type 1 or Type 2 diabetes. We collect your tests at home on a schedule, keep every result in the MicroCheck app, and show you how your sugar control is changing.</p>
+        <ol class="club-steps">
+          <li><i><svg width="18" height="18"><use href="#i-user"/></svg></i><b>Join in the app</b><span>Pick a plan that fits your control level.</span></li>
+          <li><i><svg width="18" height="18"><use href="#i-drop2"/></svg></i><b>Tests at home, on time</b><span>HbA1c, sugar and kidney checks on a fixed schedule.</span></li>
+          <li><i><svg width="18" height="18"><use href="#i-report"/></svg></i><b>Every result saved</b><span>Your full history in one place, never lost.</span></li>
+          <li><i><svg width="18" height="18"><use href="#c-heart"/></svg></i><b>Trends &amp; alerts</b><span>See progress, and our team follows up if a value slips.</span></li>
+        </ol>
+        <div class="acts"><a class="btn btn-navy" href="https://wa.me/919020004000?text=I%20want%20to%20join%20the%20Diabetic%20Care%20Club" target="_blank" rel="noopener noreferrer">Join the club</a><a class="btn btn-ghost" href="#club-plans">See plans</a></div>
       </div>
+      <div class="club-r" aria-hidden="true">
+        <div class="app-phone">
+          <div class="ap-top"><span>9:41</span><span class="ap-pill"></span><span>100%</span></div>
+          <div class="ap-head"><small>Diabetic Care Club</small><b>Hi Anjali</b></div>
+          <div class="ap-card">
+            <div class="ap-row"><small>HbA1c trend</small><span class="ap-good">↓ 1.4%</span></div>
+            <svg class="ap-chart" viewBox="0 0 220 96">
+              <line x1="0" y1="62" x2="220" y2="62" stroke="#3bb54a" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="22" y="74" font-size="8" fill="#1e8a3a">Target 7.0</text>
+              <path d="M10 14 C45 18 55 30 80 34 S125 44 150 50 S190 58 210 60" fill="none" stroke="#1287d6" stroke-width="3" stroke-linecap="round" class="ap-line"/>
+              <path d="M10 14 C45 18 55 30 80 34 S125 44 150 50 S190 58 210 60 L210 96 L10 96Z" fill="url(#apg)" opacity=".25"/>
+              <defs><linearGradient id="apg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1287d6"/><stop offset="1" stop-color="#1287d6" stop-opacity="0"/></linearGradient></defs>
+              <g fill="#fff" stroke="#1287d6" stroke-width="2"><circle cx="10" cy="14" r="3.5"/><circle cx="80" cy="34" r="3.5"/><circle cx="150" cy="50" r="3.5"/><circle cx="210" cy="60" r="4.5" fill="#1287d6"/></g>
+              <g font-size="8" fill="#5a6b80"><text x="10" y="92" text-anchor="middle">Jan</text><text x="80" y="92" text-anchor="middle">Apr</text><text x="150" y="92" text-anchor="middle">Jul</text><text x="205" y="92" text-anchor="middle">Oct</text></g>
+            </svg>
+            <div class="ap-nums"><div><small>Latest</small><b>7.1%</b></div><div><small>Fasting</small><b>118</b></div><div><small>Post-meal</small><b>162</b></div></div>
+          </div>
+          <div class="ap-next"><i><svg width="14" height="14"><use href="#i-clock"/></svg></i><span><b>Next home test</b><small>Sat, 10 Jan · 7:30 AM</small></span></div>
+          <div class="ap-alert"><b>Fasting sugar improving</b><small>Down 12% since your last visit</small></div>
+          <small class="ap-sample">Sample data</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="club-plans" id="club-plans">
+      <h3 class="sub-h">Diabetic Care Club plans</h3>
       <div class="tiers">
         <div class="tier"><small>Tier 1</small><b>Essential Care</b><p>Stable Type 2, routine tracking</p><ul><li><svg width="12" height="12"><use href="#i-check"/></svg>HbA1c, FBS / PPBS</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Quarterly vitals check</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Digital report summary</li></ul></div>
         <div class="tier pop"><small>Tier 2 · Most chosen</small><b>Advanced Control</b><p>Active management</p><ul><li><svg width="12" height="12"><use href="#i-check"/></svg>Bi-monthly HbA1c + lipids</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Monthly nurse visit</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Foot &amp; wound checks</li></ul></div>
         <div class="tier"><small>Tier 3</small><b>360° Shield</b><p>Complex care, co-morbidities</p><ul><li><svg width="12" height="12"><use href="#i-check"/></svg>Monthly test suite</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Dedicated home nurse</li><li><svg width="12" height="12"><use href="#i-check"/></svg>Early warning flags</li></ul></div>
       </div>
+    </div>
+
+    <div class="club-next">
+      <div class="club-next-h"><h3 class="sub-h">More clubs coming soon</h3><p>Same idea, for other long-term conditions. Tap <b>Notify me</b> and we will message you when a club opens.</p></div>
+      <div class="next-grid" id="nextClubs"></div>
     </div>
   </div>
 </section>
@@ -1440,6 +1526,20 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
       io.observe(b);
     });
   })();
+
+  // Upcoming clubs (edit this list as new clubs are planned)
+  var NEXT_CLUBS = [
+    { name: 'Heart & BP Club', icon: 'c-gauge', cf: '#d9480f', text: 'Cholesterol, BP and heart-risk markers tracked over time.' },
+    { name: 'Thyroid Care Club', icon: 'c-thyroid', cf: '#6741d9', text: 'Regular TSH and T3/T4 checks with dose-change follow-up.' },
+    { name: 'Kidney Care Club', img: 'images/kidney.webp', cf: '#1287d6', text: 'Creatinine, eGFR and urine protein trends.' },
+    { name: 'Immunity Shield Club', icon: 'i-shield', cf: '#0c8a63', text: 'Seasonal checks and vitamin levels for the whole family.' },
+    { name: 'Allergy Care Club', icon: 'c-allergy', cf: '#c46a00', text: 'Allergy panels with guided follow-up at home.' }
+  ];
+  $('nextClubs').innerHTML = NEXT_CLUBS.map(function (c) {
+    var ic = c.img ? '<img src="' + c.img + '" alt="" width="30" height="30">' : '<svg width="22" height="22"><use href="#' + c.icon + '"/></svg>';
+    return '<div class="nc" style="--cf:' + c.cf + '"><span class="soon">Coming soon</span><i>' + ic + '</i><b>' + esc(c.name) + '</b><p>' + esc(c.text) + '</p>' +
+      '<a class="btn btn-sm" href="https://wa.me/919020004000?text=' + encodeURIComponent('Please notify me when the ' + c.name + ' opens.') + '" target="_blank" rel="noopener noreferrer">Notify me</a></div>';
+  }).join('');
   $('news').addEventListener('submit', function (e) { e.preventDefault(); toast('Thanks! You are subscribed.'); this.reset(); });
   $('yr').textContent = new Date().getFullYear();
   renderShelf(); renderCart();
