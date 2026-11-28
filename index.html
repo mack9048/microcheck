@@ -180,6 +180,39 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .mlinks a::after { content: "›"; color: var(--ink-2); font-size: 1.2rem; line-height: 1; }
 .mnav-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
 
+/* Lifestyle packages (photo cards) */
+.life { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.life:not(.open) .lc:nth-child(n+13) { display: none; }
+.lc { position: relative; overflow: hidden; aspect-ratio: 1 / 1.02; border: 0; padding: 0; border-radius: 24px; cursor: pointer; text-align: center; color: var(--ink);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cf) 20%, #fff), color-mix(in srgb, var(--cf) 42%, #fff)); transition: transform .3s, box-shadow .3s; }
+.lc:hover { transform: translateY(-5px); box-shadow: 0 22px 40px color-mix(in srgb, var(--cf) 28%, transparent); }
+.lc-blob { position: absolute; left: 12%; top: 8%; width: 82%; height: 80%; border-radius: 48% 52% 42% 58% / 52% 44% 56% 48%; background: rgba(255,255,255,.38); transition: transform .6s; }
+.lc:hover .lc-blob { transform: rotate(8deg) scale(1.04); }
+.lc-photo { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 92%; width: auto; max-width: none; object-fit: contain; transition: transform .4s; }
+.lc:hover .lc-photo { transform: translateX(-50%) scale(1.04); }
+.lc-ph { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 46%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--cf); display: grid; place-items: center; box-shadow: 0 14px 30px color-mix(in srgb, var(--cf) 25%, transparent); transition: transform .4s; }
+.lc:hover .lc-ph { transform: translate(-50%, -54%) scale(1.04); }
+.lc-ph img { width: 64px; height: 64px; object-fit: contain; }
+.lc-label { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: grid; gap: 2px; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.95); box-shadow: 0 6px 18px rgba(12,27,46,.1); }
+.lc-label b { font: 600 .95rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.lc-label small { font-size: .78rem; color: var(--ink-2); }
+.lc-tests { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s; }
+.lc-tests span { font-size: .66rem; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); }
+.lc:hover .lc-tests, .lc:focus-visible .lc-tests { opacity: 1; transform: none; }
+.life-more { display: flex; justify-content: center; margin-top: 22px; }
+@media (max-width: 1100px) { .life { grid-template-columns: repeat(4, minmax(0, 1fr)); } .life:not(.open) .lc:nth-child(n+9) { display: none; } }
+@media (max-width: 640px) { .life:not(.open) .lc:nth-child(n+7) { display: none; } }
+@media (max-width: 640px) {
+  .life { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lc { border-radius: 18px; aspect-ratio: 1 / 1.08; }
+  .lc-label { left: 8px; right: 8px; bottom: 8px; padding: 8px; border-radius: 12px; }
+  .lc-label b { font-size: .88rem; }
+  .lc-label small { font-size: .68rem; }
+  .lc-ph { width: 50%; top: 38%; }
+  .lc-ph svg { width: 32px; height: 32px; }
+  .lc-tests { display: none; }
+}
+
 /* Hero */
 .hero { padding-block: 22px 8px; }
 .hero-card { position: relative; overflow: hidden; border-radius: 36px; min-height: 620px; display: flex; align-items: center; color: #fff;
@@ -735,6 +768,13 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <symbol id="c-women" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 14v7 M9 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="c-senior" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 8v6l-2 7 M11 14l3 7 M8 11l3-2 3 2 M17 10v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="c-allergy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a3 3 0 0 1 0 5.5A3 3 0 0 1 12 4Z M12 20a3 3 0 0 1 0-5.5A3 3 0 0 1 12 20Z M4 12a3 3 0 0 1 5.5 0A3 3 0 0 1 4 12Z M20 12a3 3 0 0 1-5.5 0A3 3 0 0 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="c-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m12 16 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="c-gut" viewBox="0 0 24 24"><path d="M9 3v3c0 2-4 2-4 6 0 5 4 9 9 9 3 0 5-2 5-5 0-2-1.5-3.5-3.5-3.5S12 14 12 12s2-2 2-4V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="c-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10a4 4 0 0 1 8 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12 10 1.5-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="c-lungs" viewBox="0 0 24 24"><path d="M12 3v8m0 0c-1 1-2 1.5-3 1.5M12 11c1 1 2 1.5 3 1.5M8.5 7C5 7 3 13 3 17c0 2 1 3 3 3s3.5-1.5 3.5-3.5V9c0-1-.4-2-1-2Zm7 0C19 7 21 13 21 17c0 2-1 3-3 3s-3.5-1.5-3.5-3.5V9c0-1 .4-2 1-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="c-ribbon" viewBox="0 0 24 24"><path d="M12 13c-3-3.5-4-5.5-4-7.5a4 4 0 0 1 8 0c0 2-1 4-4 7.5Zm0 0-5 8m5-8 5 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="c-glass" viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0Zm1 5h8M12 16v5m-3 0h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="c-hearts" viewBox="0 0 24 24"><path d="M9 18s-6-3.6-6-8.2A3.3 3.3 0 0 1 9 8a3.3 3.3 0 0 1 6 1.8C15 14.4 9 18 9 18Zm6.5-1.5C18 15 21 12.5 21 10a2.6 2.6 0 0 0-4.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="c-bone" viewBox="0 0 24 24"><path d="M8 10 14 16 M6.5 4.5a2 2 0 0 0-2 3 2 2 0 0 0 1 3.3L8 10l2-2-.8-2.5a2 2 0 0 0-2.7-1Z M17.5 19.5a2 2 0 0 0 2-3 2 2 0 0 0-1-3.3L16 14l-2 2 .8 2.5a2 2 0 0 0 2.7 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -842,8 +882,9 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
 <section class="sec" id="concerns" style="padding-top:0">
   <div class="wrap">
-    <div class="head2"><div><span class="kicker">By health concern</span><h2>What would you like to check?</h2></div></div>
-    <div class="concerns" id="concernGrid"></div>
+    <div class="head2"><div><span class="kicker">Lifestyle packages</span><h2>Lifestyle &amp; health packages</h2><p>Choose what you want to check. Each card opens the matching packages.</p></div></div>
+    <div class="life" id="concernGrid"></div>
+    <div class="life-more"><button class="btn btn-ghost" type="button" id="lifeMore" aria-expanded="false">View all categories</button></div>
   </div>
 </section>
 
@@ -1080,7 +1121,15 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     { id: 'kd1', cat: 'kidney', name: 'Kidney Function Test', tests: 9, tat: 12, inc: ['Urea, creatinine', 'Uric acid', 'Electrolytes'], fasting: false, price: 549, mrp: 1100 },
     { id: 'lv1', cat: 'liver', name: 'Liver Function Test', tests: 11, tat: 12, inc: ['Bilirubin', 'SGOT, SGPT', 'Albumin, ALP'], fasting: false, price: 549, mrp: 1100 },
     { id: 'al1', cat: 'allergy', name: 'Allergy Screening', tests: 6, tat: 48, inc: ['Total IgE', 'Eosinophil count', 'CBC'], fasting: false, price: 1199, mrp: 2200 },
-    { id: 'sn1', cat: 'senior', name: 'Senior Citizen Checkup', tag: 'For parents', tests: 78, tat: 24, inc: ['Full body tests', 'HbA1c', 'Kidney & liver', 'Vitamin D'], fasting: true, price: 1999, mrp: 4200 }
+    { id: 'sn1', cat: 'senior', name: 'Senior Citizen Checkup', tag: 'For parents', tests: 78, tat: 24, inc: ['Full body tests', 'HbA1c', 'Kidney & liver', 'Vitamin D'], fasting: true, price: 1999, mrp: 4200 },
+    { id: 'bp1', cat: 'bp', name: 'Hypertension Screening', tests: 14, tat: 24, inc: ['Lipid profile', 'Kidney function', 'Electrolytes', 'Blood sugar'], fasting: true, price: 799, mrp: 1600 },
+    { id: 'gt1', cat: 'gut', name: 'Gut Health Panel', tests: 10, tat: 48, inc: ['Stool routine', 'H. pylori', 'Liver function', 'CBC'], fasting: false, price: 1099, mrp: 2200 },
+    { id: 'bn1', cat: 'bone', name: 'Bone Health Checkup', tests: 6, tat: 24, inc: ['Calcium', 'Vitamin D', 'Phosphorus', 'ALP'], fasting: false, price: 899, mrp: 1900 },
+    { id: 'ob1', cat: 'obesity', name: 'Obesity & Metabolic Panel', tests: 24, tat: 24, inc: ['Lipid profile', 'Thyroid', 'HbA1c', 'Insulin'], fasting: true, price: 1499, mrp: 3100 },
+    { id: 'rs1', cat: 'resp', name: 'Respiratory Health Panel', tests: 8, tat: 24, inc: ['CBC with ESR', 'Total IgE', 'Eosinophil count', 'CRP'], fasting: false, price: 799, mrp: 1600 },
+    { id: 'ca1', cat: 'cancer', name: 'Cancer Marker Screening', tests: 4, tat: 48, inc: ['PSA (men) / CA-125 (women)', 'CEA', 'AFP'], fasting: false, price: 1999, mrp: 4200 },
+    { id: 'ah1', cat: 'alcohol', name: 'Alcohol Impact Panel', tests: 15, tat: 24, inc: ['Liver function', 'GGT', 'Lipid profile', 'CBC'], fasting: true, price: 999, mrp: 2000 },
+    { id: 'sx1', cat: 'sexual', name: 'Sexual Wellness Panel', tests: 6, tat: 48, inc: ['HIV', 'VDRL', 'Hepatitis B', 'Hepatitis C'], fasting: false, price: 1499, mrp: 2900 }
   ];
   var POPULAR = ['fb1', 'db1', 'ht1', 'fv1', 'fb2', 'th1', 'wm1', 'sn1'];
   var CATS = {
@@ -1094,11 +1143,22 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     senior: { label: 'Senior Citizen', icon: 'c-senior', c: '#e7f7eb', cf: '#1e8a3a', isNew: true },
     kidney: { label: 'Kidney', img: 'images/kidney.webp', c: '#e6f3fc' },
     liver: { label: 'Liver', img: 'images/liver.webp', c: '#e7f7eb' },
-    allergy: { label: 'Allergy', icon: 'c-allergy', c: '#e3faf3', cf: '#0c8a63' }
+    allergy: { label: 'Allergy', icon: 'c-allergy', c: '#e3faf3', cf: '#0c8a63' },
+    bp: { label: 'Hypertension', icon: 'c-gauge', c: '#e7e9f6', cf: '#4a55a2' },
+    gut: { label: 'Gut Health', icon: 'c-gut', c: '#f6e7da', cf: '#a8622a' },
+    bone: { label: 'Bone Health', icon: 'c-bone', c: '#e2f0fb', cf: '#2f6fa8' },
+    obesity: { label: 'Obesity', icon: 'c-scale', c: '#e6e9fb', cf: '#4b5cc4' },
+    resp: { label: 'Respiratory', icon: 'c-lungs', c: '#e0f6e8', cf: '#1f8a4c' },
+    cancer: { label: 'Cancer Screening', icon: 'c-ribbon', c: '#fde4e4', cf: '#c23a3a' },
+    alcohol: { label: 'Alcohol & Liver', icon: 'c-glass', c: '#f8ead8', cf: '#9a5b17' },
+    sexual: { label: 'Sexual Wellness', icon: 'c-hearts', c: '#fbe9dc', cf: '#c0571f' }
   };
   var CHIP_ORDER = ['all', 'full', 'diabetes', 'heart', 'thyroid', 'fever', 'women', 'vitamin', 'senior'];
   var TAB_ORDER = ['all', 'full', 'diabetes', 'heart', 'women', 'senior'];
-  var CONCERN_ORDER = ['full', 'diabetes', 'heart', 'thyroid', 'fever', 'vitamin', 'kidney', 'liver', 'women', 'senior', 'allergy'];
+  var CONCERN_ORDER = ['diabetes', 'heart', 'bp', 'gut', 'bone', 'alcohol', 'cancer', 'thyroid', 'obesity', 'resp', 'sexual', 'full', 'fever', 'women', 'vitamin', 'senior', 'kidney', 'liver', 'allergy'];
+  // Lifestyle card photos: put a background-removed PNG/WebP in images/lifestyle/ and add it here, e.g. diabetes: 'images/lifestyle/diabetes.webp'
+  var PHOTOS = {};
+  var CARD_TESTS = {};
 
   var $ = function (id) { return document.getElementById(id); };
   var inr = function (n) { return '₹' + n.toLocaleString('en-IN'); };
@@ -1196,8 +1256,14 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   $('concernGrid').innerHTML = CONCERN_ORDER.map(function (k) {
     var d = CATS[k], list = PACKAGES.filter(function (p) { return p.cat === k; }), n = list.length;
     var min = Math.min.apply(null, list.map(function (p) { return p.price; }));
-    return '<button class="cn" type="button" data-cat="' + k + '" style="--c:' + d.c + ';--cf:' + (d.cf || '#0a5a99') + '"><i>' + icon(k, d.img ? 38 : 24) + '</i><span><b>' + d.label + '</b><small>from <em>' + inr(min) + '</em><span class="cnt"> · ' + n + (n === 1 ? ' package' : ' packages') + '</span></small></span><svg><use href="#i-arrow"/></svg></button>';
-  }).join('') + '<button class="cn all" type="button" data-cat="all" style="--cf:#0b2440"><i><svg width="22" height="22"><use href="#i-search"/></svg></i><span><b>All tests</b><small>' + PACKAGES.length + ' packages</small></span><svg><use href="#i-arrow"/></svg></button>';
+    var tests = list[0].inc.slice(0, 3);
+    var art = PHOTOS[k] ? '<img class="lc-photo" src="' + PHOTOS[k] + '" alt="" loading="lazy">' : '<span class="lc-ph">' + icon(k, d.img ? 52 : 32) + '</span>';
+    return '<button class="lc" type="button" data-cat="' + k + '" style="--c:' + d.c + ';--cf:' + (d.cf || '#0a5a99') + '"><span class="lc-blob"></span>' + art +
+      '<span class="lc-tests">' + tests.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</span>' +
+      '<span class="lc-label"><b>' + esc(d.label) + '</b><small>from ' + inr(min) + ' · ' + n + (n === 1 ? ' package' : ' packages') + '</small></span></button>';
+  }).join('');
+  $('lifeMore').textContent = 'View all ' + CONCERN_ORDER.length + ' categories';
+  $('lifeMore').addEventListener('click', function () { var g = $('concernGrid'), open = !g.classList.contains('open'); g.classList.toggle('open', open); this.setAttribute('aria-expanded', String(open)); this.textContent = open ? 'Show fewer' : 'View all ' + CONCERN_ORDER.length + ' categories'; if (!open) $('concerns').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
   $('concernGrid').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) setFilter(b.dataset.cat, true); });
 
   // Cart
@@ -1305,7 +1371,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     if (mq.matches) { $('searchSlot').appendChild(sf); $('locSlot').appendChild(loc); }
     else { $('searchHome').after(sf); $('locHome').after(loc); closeNav(); }
   }
-  $('mcats').innerHTML = CHIP_ORDER.filter(function (k) { return k !== 'all'; }).concat(['kidney', 'liver', 'allergy']).map(function (k) {
+  $('mcats').innerHTML = CONCERN_ORDER.map(function (k) {
     var d = CATS[k]; return '<button type="button" data-f="' + k + '" data-mnav><i style="--c:' + d.c + ';--cf:' + (d.cf || '#0a5a99') + '">' + icon(k, d.img ? 22 : 15) + '</i>' + d.label + '</button>';
   }).join('');
   var navLast;
