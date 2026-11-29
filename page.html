@@ -3,7 +3,7 @@
 <meta name="description" content="MicroCheck: book lab tests and health checkups with free home sample collection across Kerala. Reports on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@700&family=Open+Sans:wght@500&display=swap">
 <style>
 /* MicroCheck identity: app-like health store. Search-first header + category chips, split hero (arch portrait with floating report cards),
    coupon-ticket offers, one quick-actions card, ticket-style package cards, navy proof band, timeline steps, floating help button. 1440px column, light only. */
@@ -74,10 +74,12 @@ button { font: inherit; color: inherit; }
 .hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(245,248,251,.92); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 41; background: #f5f8fb; }
 .hdr-row { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
-.logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex: none; }
-.logo-word { font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; letter-spacing: -0.01em; line-height: .9; }
-.logo-word .m { color: var(--blue); } .logo-word .c { color: var(--green); }
-.logo-tag { display: block; font: 500 .6rem/1 var(--font-body); color: var(--ink-2); margin-top: 5px; letter-spacing: .01em; }
+/* Official MicroCheck logo: drop mark + stacked "micro / check" + tagline */
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.logo > svg { width: 52px; height: 52px; flex: none; }
+.logo-word { display: grid; font-family: "Outfit", var(--font-display); font-weight: 700; font-size: 1.75rem; letter-spacing: -0.035em; line-height: .78; }
+.logo-word .m { color: #3B4DA3; } .logo-word .c { color: #62BB46; }
+.logo-tag { display: block; font: 500 .48rem/1 "Open Sans", var(--font-body); color: #222831; margin-top: 6px; letter-spacing: .06em; white-space: nowrap; }
 .loc { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); flex: none; cursor: pointer; }
 .loc svg { color: var(--green-deep); flex: none; }
 .loc select { border: 0; background: transparent; font: 600 .88rem var(--font-head); color: var(--ink); padding: 0; cursor: pointer; max-width: 150px; }
@@ -235,6 +237,9 @@ body.page-tests .shelf-nav, body.page-tests .shelf-bar { display: none; }
 .icard .big { font: 600 1.25rem var(--font-display); color: var(--ink); user-select: all; word-break: break-word; }
 .ph { color: #8a4b00; background: var(--sun-soft); border-radius: 6px; padding: 0 6px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.split > * { min-width: 0; }
+.partner-split { grid-template-columns: .8fr 1.2fr; }
+@media (max-width: 960px) { .partner-split { grid-template-columns: minmax(0, 1fr); } }
 .prose { max-width: 760px; }
 .prose h2 { font-size: 1.35rem; margin: 30px 0 10px; letter-spacing: -0.02em; }
 .prose p, .prose li { color: #3c4a5c; font-size: 1rem; line-height: 1.7; }
@@ -274,7 +279,7 @@ body.page-tests .shelf-nav, body.page-tests .shelf-bar { display: none; }
 .benefit span { font-size: .9rem; color: var(--ink-2); }
 .sticky-col { position: sticky; top: 150px; }
 @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } .cards3, .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sticky-col { position: static; } }
-@media (max-width: 640px) { .cards3, .cards4, .fgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .cards3, .cards4, .fgrid { grid-template-columns: minmax(0, 1fr); } .stepper button { padding: 6px 10px 6px 6px; font-size: .8rem; } }
 
 /* Hero */
 .hero { padding-block: 22px 8px; }
@@ -625,7 +630,8 @@ footer h4 { color: #fff; font-size: .82rem; letter-spacing: .1em; text-transform
 footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
 footer a { text-decoration: none; } footer a:hover { color: #fff; }
 .f-brand { display: grid; gap: 14px; align-content: start; }
-.f-brand .logo-word .m { color: #4cb8f0; } .f-brand .logo-tag { color: #8ea3bd; }
+.f-brand .logo-word .m { color: #ffffff; } .f-brand .logo-tag { color: #b6c8dc; }
+.f-brand .logo > svg { background: #fff; border-radius: 12px; padding: 5px; box-sizing: border-box; width: 50px; height: 50px; }
 .news { display: flex; gap: 6px; margin-top: 10px; padding: 5px; border-radius: 999px; background: #10304f; }
 .news input { flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; color: #fff; padding: 0 12px; font: inherit; }
 .news input:focus { outline: none; }
@@ -689,8 +695,10 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   background: linear-gradient(90deg, rgba(10, 50, 120, .45), transparent 45%), linear-gradient(0deg, rgba(10, 45, 110, .45), transparent 35%); }
 .intro-ui button { pointer-events: auto; }
 .intro-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.intro-logo { display: inline-flex; align-items: center; gap: 8px; font: 600 1.25rem/1 var(--font-head); letter-spacing: -0.02em; }
-.intro-logo span b { font-weight: 600; opacity: .8; }
+.intro-logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.2rem/.8 "Outfit", var(--font-head); letter-spacing: -0.035em; }
+.intro-logo svg { width: 40px; height: 40px; background: #fff; border-radius: 12px; padding: 5px; box-sizing: border-box; }
+.intro-logo > span { display: grid; }
+.intro-logo span b { font-weight: 700; color: #8fe07a; }
 .intro-steps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .intro-steps span { font: 500 .78rem/1 var(--font-head); padding: 8px 12px; border-radius: 9px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); transition: background .3s, color .3s; }
 .intro-steps span.on { background: #fff; color: #0d2138; }
@@ -764,13 +772,13 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   .sec { padding-block: 40px; }
   .announce .extra { display: none; }
   .hdr-row { gap: 10px; padding-block: 10px; }
-  .logo-word { font-size: 1.3rem; }
+  .logo-word { font-size: 1.4rem; }
   .loc { height: 40px; padding: 0 10px; }
   .loc select { max-width: 72px; font-size: .8rem; }
   .loc { gap: 3px; padding: 0 8px; }
   .hdr-row { column-gap: 8px; }
-  .logo-tag { display: none; }
-  .logo svg { width: 30px; height: 33px; }
+  .logo-tag { font-size: .4rem; }
+  .logo > svg { width: 42px; height: 42px; }
   .hdr-row { flex-wrap: wrap; }
   .loc { margin-left: auto; }
   .hdr-acts .circle-btn.hide-sm, .cart-pill .lbl { display: none; }
@@ -826,8 +834,8 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 380px) {
-  .logo-word { font-size: 1.12rem; }
-  .logo svg { width: 26px; height: 28px; }
+  .logo-word { font-size: 1.1rem; }
+  .logo > svg { width: 32px; height: 32px; }
   .loc select { max-width: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -838,7 +846,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-drop" viewBox="0 0 48 52"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb3ea"/><stop offset="1" stop-color="#1569b0"/></linearGradient></defs><path d="M24 4H46V26A22 22 0 1 1 24 4Z" fill="url(#dg)"/><path d="M12 28c3.6 6 9 9.5 13 9.5s9.6-3.5 12.5-9.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 393 393"><path d="M196.5 0H393V196.5A196.5 196.5 0 1 1 196.5 0Z" fill="#3B4DA3"/><path d="M100.4 220.7A99.6 99.6 0 0 0 292.6 220.7" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0Z" fill="currentColor"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.8 16.6a1 1 0 0 0 1.2-.3l.4-.5A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.5.4a1 1 0 0 0-.3 1.2 14 14 0 0 0 6.4 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -899,8 +907,8 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <div class="wrap">
     <div class="hdr-row">
       <a class="logo" href="index.html" aria-label="MicroCheck home">
-        <svg width="36" height="39" aria-hidden="true"><use href="#i-drop"/></svg>
-        <span class="logo-word"><span class="m">micro</span><span class="c">check</span><span class="logo-tag">Healthcare, Home Delivered.</span></span>
+        <svg width="36" height="36" aria-hidden="true"><use href="#i-drop"/></svg>
+        <span class="logo-word"><span class="m">micro</span><span class="c">check</span><span class="logo-tag">Healthcare, Home Delivered</span></span>
       </a>
       <span id="locHome" hidden></span>
       <label class="loc" for="city" id="locEl"><svg width="18" height="18"><use href="#i-pinline"/></svg>
@@ -1149,7 +1157,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <div class="wrap">
     <div class="f-grid">
       <div class="f-brand">
-        <a class="logo" href="index.html" aria-label="MicroCheck home"><svg width="32" height="35" aria-hidden="true"><use href="#i-drop"/></svg><span class="logo-word"><span class="m">micro</span><span class="c">check</span><span class="logo-tag">Healthcare, Home Delivered.</span></span></a>
+        <a class="logo" href="index.html" aria-label="MicroCheck home"><svg width="32" height="32" aria-hidden="true"><use href="#i-drop"/></svg><span class="logo-word"><span class="m">micro</span><span class="c">check</span><span class="logo-tag">Healthcare, Home Delivered</span></span></a>
         <p>Lab tests, health checkups and home care with free sample collection across Kerala.</p>
         <div class="social" aria-label="Follow us"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="X">x</a><a href="#" aria-label="LinkedIn">in</a></div>
       </div>
@@ -1180,7 +1188,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 <div class="scrim" id="mscrim" hidden></div>
 <aside class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mnav-head">
-    <a class="logo" href="index.html" aria-label="MicroCheck home"><svg width="28" height="31" aria-hidden="true"><use href="#i-drop"/></svg><span class="logo-word"><span class="m">micro</span><span class="c">check</span></span></a>
+    <a class="logo" href="index.html" aria-label="MicroCheck home"><svg width="28" height="28" aria-hidden="true"><use href="#i-drop"/></svg><span class="logo-word"><span class="m">micro</span><span class="c">check</span></span></a>
     <button class="circle-btn" type="button" id="mClose" aria-label="Close menu"><svg width="18" height="18"><use href="#i-x"/></svg></button>
   </div>
   <div class="mnav-body">
@@ -1219,7 +1227,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <div class="intro-grain" aria-hidden="true"></div>
   <div class="intro-ui">
     <div class="intro-top">
-      <span class="intro-logo"><svg width="30" height="33" aria-hidden="true"><use href="#i-drop"/></svg><span>micro<b>check</b></span></span>
+      <span class="intro-logo"><svg width="40" height="40" aria-hidden="true"><use href="#i-drop"/></svg><span>micro<b>check</b></span></span>
       <div class="intro-steps" id="introSteps" aria-hidden="true"></div>
       <button class="intro-pill" type="button" id="introSkip">Skip intro</button>
     </div>
