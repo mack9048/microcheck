@@ -1,0 +1,51 @@
+<!-- title="Contact · MicroCheck" desc="Call, WhatsApp or write to MicroCheck for home lab test bookings, reports and partnerships." -->
+<section class="phero">
+  <div class="wrap">
+    <div class="phero-card">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span aria-current="page">Contact</span></nav>
+      <h1>We're here to help</h1>
+      <p class="lead">Questions about a booking, a report or a partnership? Reach us the way that suits you.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cards4">
+      <div class="icard" style="--c:#e6f3fc;--cf:#0a5a99"><i><svg width="22" height="22"><use href="#i-phone"/></svg></i><h3>Call us</h3><p>Bookings and support, 24/7 home triage.</p><a class="big" href="tel:+919020004000">+91 90200 04000</a></div>
+      <div class="icard" style="--c:#e3f8ea;--cf:#1fa855"><i><svg width="22" height="22"><use href="#i-chat"/></svg></i><h3>WhatsApp</h3><p>Book a test, send a prescription or get your report.</p><a class="big" href="https://wa.me/919020004000" target="_blank" rel="noopener noreferrer">Chat with us</a></div>
+      <div class="icard" style="--c:#efe9ff;--cf:#6741d9"><i><svg width="22" height="22"><use href="#i-report"/></svg></i><h3>Email</h3><p>Partnerships, billing and general questions.</p><span class="big"><span class="ph">[support@microcheck.com]</span></span></div>
+      <div class="icard" style="--c:#fff3df;--cf:#b25b00"><i><svg width="22" height="22"><use href="#i-pinline"/></svg></i><h3>Office</h3><p><span class="ph">[Office address, city, PIN]</span></p><p>Mon–Sat, 9 AM – 6 PM</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap split">
+    <form class="formcard" id="contactForm" novalidate>
+      <div><h2 style="font-size:1.5rem">Send us a message</h2><p style="color:var(--ink-2);margin-top:4px">We reply within one working day.</p></div>
+      <div class="fgrid">
+        <label class="field"><span>Your name <em>*</em></span><input id="cfName" autocomplete="name" required></label>
+        <label class="field"><span>Mobile number <em>*</em></span><input id="cfPhone" inputmode="tel" autocomplete="tel" required></label>
+        <label class="field full"><span>Topic</span><select id="cfTopic"><option>Booking help</option><option>Report or results</option><option>Payment or refund</option><option>Diabetic Care Club</option><option>Lab partnership</option><option>Something else</option></select></label>
+        <label class="field full"><span>Message <em>*</em></span><textarea id="cfMsg" required></textarea></label>
+      </div>
+      <p class="err" id="cfErr" hidden style="color:var(--red);font-size:.88rem"></p>
+      <div class="factions"><small style="color:var(--ink-2);max-width:40ch">Your message opens in WhatsApp, ready to send.</small><button class="btn btn-navy" type="submit">Send message</button></div>
+    </form>
+    <div>{{section:presence}}</div>
+  </div>
+</section>
+<!--script-->
+<script>
+(function () {
+  var f = document.getElementById('contactForm');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = function (id) { return document.getElementById(id).value.trim(); }, err = document.getElementById('cfErr');
+    var phone = g('cfPhone').replace(/\D/g, '');
+    if (!g('cfName') || phone.length < 10 || !g('cfMsg')) { err.textContent = 'Please fill your name, a 10-digit mobile number and your message.'; err.hidden = false; return; }
+    err.hidden = true;
+    var text = 'Hi MicroCheck, this is ' + g('cfName') + ' (' + g('cfPhone') + ').\nTopic: ' + g('cfTopic') + '\n\n' + g('cfMsg');
+    window.open('https://wa.me/919020004000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+})();
+</script>

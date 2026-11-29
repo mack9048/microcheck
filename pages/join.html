@@ -1,0 +1,48 @@
+<!-- title="Join as a phlebotomist · MicroCheck" desc="Work with MicroCheck partner labs as a home-collection phlebotomist in your area of Kerala." -->
+<section class="phero">
+  <div class="wrap">
+    <div class="phero-card">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span aria-current="page">Join as phlebotomist</span></nav>
+      <h1>Collect samples at home, close to where you live</h1>
+      <p class="lead">MicroCheck partner labs need trained phlebotomists for home collections across Kerala. Morning slots, nearby visits, and pay for every collection.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:20px">
+  <div class="wrap split">
+    <div class="benefits sticky-col">
+      <div class="benefit"><i><svg width="20" height="20"><use href="#i-pinline"/></svg></i><div><b>Visits near you</b><span>Orders are routed to the partner lab and phlebotomist closest to the customer.</span></div></div>
+      <div class="benefit"><i><svg width="20" height="20"><use href="#i-clock"/></svg></i><div><b>Planned routes</b><span>See your day's visits in order, with addresses and fasting notes.</span></div></div>
+      <div class="benefit"><i><svg width="20" height="20"><use href="#i-shield"/></svg></i><div><b>Kits and training</b><span>Sealed single-use kits and barcode labels from your partner lab.</span></div></div>
+      <div class="benefit"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><div><b>You'll need</b><span>DMLT, BSc MLT or equivalent, a smartphone, and preferably a two-wheeler.</span></div></div>
+    </div>
+    <form class="formcard" id="joinForm" novalidate>
+      <div><h2 style="font-size:1.5rem">Apply now</h2><p style="color:var(--ink-2);margin-top:4px">We'll match you with a partner lab in your area.</p></div>
+      <div class="fgrid">
+        <label class="field"><span>Full name <em>*</em></span><input id="jName" autocomplete="name"></label>
+        <label class="field"><span>Mobile number <em>*</em></span><input id="jPhone" inputmode="tel" autocomplete="tel"></label>
+        <label class="field"><span>District <em>*</em></span><select id="jDistrict"><option value="">Choose</option><option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option><option>Alappuzha</option><option>Kottayam</option><option>Idukki</option><option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option><option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option><option>Kannur</option><option>Kasaragod</option></select></label>
+        <label class="field"><span>Qualification <em>*</em></span><select id="jQual"><option value="">Choose</option><option>DMLT</option><option>BSc MLT</option><option>Certificate in phlebotomy</option><option>GNM / BSc Nursing</option><option>Other</option></select></label>
+        <label class="field"><span>Years of experience</span><select id="jExp"><option>Fresher</option><option>1–2 years</option><option>3–5 years</option><option>More than 5 years</option></select></label>
+        <label class="field"><span>Own two-wheeler?</span><select id="jBike"><option>Yes</option><option>No</option></select></label>
+        <label class="field full"><span>Areas or PIN codes you can cover</span><input id="jAreas" placeholder="e.g. Kakkanad, Edappally, 682030"></label>
+      </div>
+      <p class="err" id="jErr" hidden style="color:var(--red);font-size:.88rem"></p>
+      <div class="factions"><small style="color:var(--ink-2);max-width:40ch">Your application opens in WhatsApp, ready to send. Keep your certificate handy; we'll ask for it.</small><button class="btn btn-navy" type="submit">Send application</button></div>
+    </form>
+  </div>
+</section>
+<!--script-->
+<script>
+(function () {
+  var f = document.getElementById('joinForm'), g = function (id) { return document.getElementById(id).value.trim(); };
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('jErr');
+    if (!g('jName') || g('jPhone').replace(/\D/g, '').length < 10 || !g('jDistrict') || !g('jQual')) { err.textContent = 'Please fill your name, mobile number, district and qualification.'; err.hidden = false; return; }
+    err.hidden = true;
+    var t = 'Phlebotomist application\nName: ' + g('jName') + '\nMobile: ' + g('jPhone') + '\nDistrict: ' + g('jDistrict') + '\nQualification: ' + g('jQual') + '\nExperience: ' + g('jExp') + '\nTwo-wheeler: ' + g('jBike') + '\nAreas: ' + (g('jAreas') || '-');
+    window.open('https://wa.me/919020004000?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+})();
+</script>

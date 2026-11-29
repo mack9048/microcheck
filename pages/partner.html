@@ -1,0 +1,156 @@
+<!-- title="Partner with us · Register your lab · MicroCheck" desc="Register your diagnostic lab with MicroCheck and receive home-collection orders from customers in your area of Kerala." -->
+<section class="phero">
+  <div class="wrap">
+    <div class="phero-card">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span aria-current="page">Lab partners</span></nav>
+      <span class="kicker">For diagnostic labs</span>
+      <h1>Get home-collection orders from your area</h1>
+      <p class="lead">Register your lab with MicroCheck. Once we verify your documents, bookings from the PIN codes you cover come straight to your lab dashboard. Your phlebotomists collect, your lab tests, and we deliver the report and handle payments.</p>
+      <div class="acts"><a class="btn btn-navy" href="#register">Register your lab</a><a class="btn btn-ghost" href="https://wa.me/919020004000?text=I%20run%20a%20lab%20and%20want%20to%20know%20about%20MicroCheck%20partnership" target="_blank" rel="noopener noreferrer">Talk to our partner team</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head2"><div><span class="kicker">Why partner</span><h2>More patients, no extra marketing</h2></div></div>
+    <div class="cards4">
+      <div class="icard" style="--c:#e6f3fc;--cf:#0a5a99"><i><svg width="22" height="22"><use href="#i-pinline"/></svg></i><h3>Orders near you</h3><p>Bookings are matched to the lab covering the customer's PIN code, so visits stay short.</p></div>
+      <div class="icard" style="--c:#e7f7eb;--cf:#1e8a3a"><i><svg width="22" height="22"><use href="#i-report"/></svg></i><h3>One dashboard</h3><p>Accept orders, assign phlebotomists, track samples and upload reports in one place.</p></div>
+      <div class="icard" style="--c:#fff3df;--cf:#b25b00"><i><svg width="22" height="22"><use href="#i-cart"/></svg></i><h3>Weekly payouts</h3><p>We collect payment from customers and pay your share to your bank account every week.</p></div>
+      <div class="icard" style="--c:#fde8ef;--cf:#b8264e"><i><svg width="22" height="22"><use href="#i-shield"/></svg></i><h3>Your lab, your brand</h3><p>Customers see your lab's name on the report and in the booking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="register" style="padding-top:0">
+  <div class="wrap split" style="grid-template-columns: .8fr 1.2fr">
+    <div class="sticky-col">
+      <div class="head2"><div><span class="kicker">Registration</span><h2>Four short steps</h2><p>Keep these ready. You can upload photos or PDFs.</p></div></div>
+      <div class="benefits">
+        <div class="benefit"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><div><b>NABL certificate</b><span>Or your current accreditation status.</span></div></div>
+        <div class="benefit"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><div><b>Clinical establishment licence</b><span>Registration under the Kerala Clinical Establishments Act.</span></div></div>
+        <div class="benefit"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><div><b>Pathologist registration</b><span>The pathologist who signs your reports.</span></div></div>
+        <div class="benefit"><i><svg width="20" height="20"><use href="#i-check"/></svg></i><div><b>GST and bank details</b><span>For invoices and weekly payouts.</span></div></div>
+      </div>
+    </div>
+
+    <form class="formcard" id="labForm" novalidate>
+      <div class="stepper" id="stepper" aria-label="Registration steps"></div>
+
+      <div class="fstep" data-step="0">
+        <h2>Lab details</h2><p>Tell us about your lab and who we should contact.</p>
+        <div class="fgrid" style="margin-top:14px">
+          <label class="field full"><span>Lab name <em>*</em></span><input name="labName" required></label>
+          <label class="field"><span>Owner or contact person <em>*</em></span><input name="contact" autocomplete="name" required></label>
+          <label class="field"><span>Mobile number <em>*</em></span><input name="phone" inputmode="tel" autocomplete="tel" required></label>
+          <label class="field"><span>Email <em>*</em></span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>District <em>*</em></span><select name="district" required><option value="">Choose</option><option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option><option>Alappuzha</option><option>Kottayam</option><option>Idukki</option><option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option><option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option><option>Kannur</option><option>Kasaragod</option></select></label>
+          <label class="field full"><span>Full address <em>*</em></span><textarea name="address" required></textarea></label>
+          <label class="field"><span>PIN code <em>*</em></span><input name="pin" inputmode="numeric" maxlength="6" required></label>
+          <label class="field"><span>Branches</span><select name="branches"><option>1</option><option>2–3</option><option>4 or more</option></select></label>
+        </div>
+      </div>
+
+      <div class="fstep" data-step="1" hidden>
+        <h2>Licences &amp; documents</h2><p>We check these before your lab goes live.</p>
+        <div class="fgrid" style="margin-top:14px">
+          <label class="field"><span>NABL certificate number</span><input name="nabl" placeholder="Leave blank if applied for"></label>
+          <label class="field"><span>Clinical establishment reg. no. <em>*</em></span><input name="licence" required></label>
+          <label class="field"><span>Pathologist name <em>*</em></span><input name="pathologist" required></label>
+          <label class="field"><span>Pathologist reg. no. (KMC/TCMC) <em>*</em></span><input name="pathReg" required></label>
+          <label class="field"><span>GSTIN</span><input name="gst" maxlength="15"></label>
+          <label class="field"><span>NABL certificate</span><input name="fNabl" type="file" accept="image/*,.pdf"></label>
+          <label class="field"><span>Clinical establishment licence <em>*</em></span><input name="fLicence" type="file" accept="image/*,.pdf" required></label>
+          <label class="field"><span>Pathologist registration <em>*</em></span><input name="fPath" type="file" accept="image/*,.pdf" required></label>
+        </div>
+      </div>
+
+      <div class="fstep" data-step="2" hidden>
+        <h2>Services &amp; coverage</h2><p>Where you can collect, and what you can test.</p>
+        <div class="fgrid" style="margin-top:14px">
+          <label class="field full"><span>PIN codes you can cover <em>*</em></span><input name="pins" placeholder="e.g. 682030, 682021, 682024" required><small>Separate with commas. You can change these later from your dashboard.</small></label>
+          <label class="field"><span>Number of tests offered</span><select name="tests"><option>Under 100</option><option>100–300</option><option>300–600</option><option>More than 600</option></select></label>
+          <label class="field"><span>Usual report time</span><select name="tat"><option>Same day</option><option>Within 24 hours</option><option>24–48 hours</option></select></label>
+          <div class="field full"><span>Home collection slots</span><div class="checks"><label><input type="checkbox" name="slots" value="6–8 AM" checked> 6–8 AM</label><label><input type="checkbox" name="slots" value="8–10 AM" checked> 8–10 AM</label><label><input type="checkbox" name="slots" value="10 AM–1 PM"> 10 AM–1 PM</label><label><input type="checkbox" name="slots" value="4–7 PM"> 4–7 PM</label></div></div>
+          <label class="field full"><span>Test menu &amp; price list</span><input name="fMenu" type="file" accept="image/*,.pdf,.xlsx,.xls,.csv"><small>Optional. Helps us set up your tests faster.</small></label>
+        </div>
+      </div>
+
+      <div class="fstep" data-step="3" hidden>
+        <h2>Team &amp; bank details</h2><p>For assigning visits and paying you.</p>
+        <div class="fgrid" style="margin-top:14px">
+          <label class="field"><span>Phlebotomists on your team <em>*</em></span><input name="phlebos" inputmode="numeric" required></label>
+          <label class="field"><span>Daily home collections you can handle</span><input name="capacity" inputmode="numeric" placeholder="e.g. 30"></label>
+          <label class="field"><span>Account holder name <em>*</em></span><input name="accName" required></label>
+          <label class="field"><span>IFSC <em>*</em></span><input name="ifsc" maxlength="11" required></label>
+          <label class="field full"><span>Account number <em>*</em></span><input name="accNo" inputmode="numeric" required></label>
+          <label class="field full" style="grid-template-columns:auto 1fr;align-items:start;gap:10px"><input type="checkbox" name="agree" required style="width:auto;margin-top:4px"><span style="font-weight:400;color:var(--ink-2)">I confirm these details are correct and agree to MicroCheck's <a href="terms.html">partner terms</a>.</span></label>
+        </div>
+      </div>
+
+      <div class="fstep" data-step="4" hidden>
+        <div class="success">
+          <i><svg width="30" height="30"><use href="#i-check"/></svg></i>
+          <h2>Application received</h2>
+          <p>Reference <b id="labRef"></b>. Our partner team will call you within 2 working days to verify your documents. Once approved, you'll get your lab dashboard login.</p>
+          <a class="btn btn-green" id="labWa" href="https://wa.me/919020004000" target="_blank" rel="noopener noreferrer"><svg width="16" height="16"><use href="#i-chat"/></svg>Send summary on WhatsApp</a>
+          <small style="color:var(--ink-2)">Online submission goes live with the partner dashboard. Until then, please send the summary on WhatsApp so our team gets your details.</small>
+        </div>
+      </div>
+
+      <p class="err" id="labErr" hidden style="color:var(--red);font-size:.88rem"></p>
+      <div class="factions" id="labActions">
+        <button class="btn btn-ghost" type="button" id="labBack">Back</button>
+        <button class="btn btn-navy" type="submit" id="labNext">Continue</button>
+      </div>
+    </form>
+  </div>
+</section>
+<!--script-->
+<script>
+// Lab registration. TODO (backend): on final submit, POST to the lab_applications table and upload files to storage;
+// the admin then reviews it in Super admin › Lab partners.
+(function () {
+  var form = document.getElementById('labForm'), steps = form.querySelectorAll('.fstep'), names = ['Lab details', 'Licences', 'Coverage', 'Team & bank'];
+  var cur = 0, done = 0, stepper = document.getElementById('stepper'), err = document.getElementById('labErr');
+  function draw() {
+    stepper.innerHTML = names.map(function (n, i) { return '<button type="button" data-go="' + i + '"' + (i === cur ? ' aria-current="step"' : '') + (i < done ? ' class="done"' : '') + (i > done ? ' disabled' : '') + '><b>' + (i < done ? '✓' : i + 1) + '</b>' + n + '</button>'; }).join('');
+    steps.forEach(function (s, i) { s.hidden = i !== cur; });
+    var finished = cur === 4;
+    stepper.hidden = finished; document.getElementById('labActions').hidden = finished;
+    document.getElementById('labBack').style.visibility = cur === 0 ? 'hidden' : 'visible';
+    document.getElementById('labNext').textContent = cur === 3 ? 'Submit application' : 'Continue';
+    err.hidden = true;
+  }
+  function valid() {
+    var bad = [].filter.call(steps[cur].querySelectorAll('[required]'), function (el) {
+      if (el.type === 'checkbox') return !el.checked;
+      if (el.type === 'file') return !el.files.length;
+      if (el.name === 'phone') return el.value.replace(/\D/g, '').length < 10;
+      if (el.name === 'pin') return !/^\d{6}$/.test(el.value.trim());
+      if (el.type === 'email') return !/^\S+@\S+\.\S+$/.test(el.value.trim());
+      return !el.value.trim();
+    });
+    if (bad.length) { err.textContent = 'Please complete the highlighted fields: ' + bad.map(function (b) { return b.closest('.field').querySelector('span').textContent.replace('*', '').trim(); }).join(', ') + '.'; err.hidden = false; bad[0].focus(); return false; }
+    return true;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!valid()) return;
+    if (cur < 3) { cur++; done = Math.max(done, cur); draw(); form.scrollIntoView({ block: 'start' }); return; }
+    var d = new FormData(form), ref = 'LAB-' + Date.now().toString(36).toUpperCase().slice(-6);
+    var slots = d.getAll('slots').join(', ') || '-';
+    var text = 'Lab partner application ' + ref + '\nLab: ' + d.get('labName') + '\nContact: ' + d.get('contact') + ' · ' + d.get('phone') + ' · ' + d.get('email') +
+      '\nAddress: ' + d.get('address') + ', ' + d.get('district') + ' ' + d.get('pin') + '\nNABL: ' + (d.get('nabl') || 'applied/none') + '\nLicence: ' + d.get('licence') +
+      '\nPathologist: ' + d.get('pathologist') + ' (' + d.get('pathReg') + ')\nGSTIN: ' + (d.get('gst') || '-') + '\nPIN codes: ' + d.get('pins') + '\nTests: ' + d.get('tests') + ' · Report time: ' + d.get('tat') +
+      '\nSlots: ' + slots + '\nPhlebotomists: ' + d.get('phlebos') + ' · Daily capacity: ' + (d.get('capacity') || '-') + '\n(Documents and bank details to be shared on request.)';
+    document.getElementById('labRef').textContent = ref;
+    document.getElementById('labWa').href = 'https://wa.me/919020004000?text=' + encodeURIComponent(text);
+    cur = 4; done = 4; draw(); form.scrollIntoView({ block: 'start' });
+  });
+  document.getElementById('labBack').addEventListener('click', function () { if (cur > 0) { cur--; draw(); } });
+  stepper.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b && +b.dataset.go <= done) { cur = +b.dataset.go; draw(); } });
+  draw();
+})();
+</script>

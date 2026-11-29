@@ -1,9 +1,16 @@
-# MicroCheck
+# MicroCheck website
 
-Website for MicroCheck: on-demand clinical home care and diagnostics.
+Static multi-page site. No build tools needed beyond Python 3.
 
-A static site with no build step. Open `index.html` in a browser, or deploy the folder to any static host (Vercel, Netlify, GitHub Pages).
+## Pages
+index (home) · tests · clubs · about · contact · partner (lab registration) · join (phlebotomist) · privacy · terms · refund · disclaimer
 
-- `index.html`: the whole page, including its styles and script
-- `images/`: photos and illustrations
-- `favicon.svg`: browser tab icon
+## How it is built
+- `page.html` is the home page and the source of everything shared: styles, icons, header, footer, cart, menus and the main script.
+- `pages/*.html` holds each inner page's content. `{{section:ID}}` reuses a `<section id="ID">` from the home page.
+- `python3 build.py` writes `index.html` and every page, plus `assets/site.css` and `assets/site.js`.
+
+Edit `page.html` or a file in `pages/`, then run `python3 build.py`. Do not edit the generated `.html` files at the root directly.
+
+## Still to connect
+Bookings, contact, lab registration and phlebotomist forms currently hand off to WhatsApp. They move to the Next.js + Supabase backend in Phase 1.
