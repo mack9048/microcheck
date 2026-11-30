@@ -35,5 +35,5 @@ export function dbError(req: Request, error: { message: string }) {
   const code = Object.keys(MESSAGES).find((k) => error.message.includes(k));
   if (code) return json(req, { error: MESSAGES[code][1], code }, MESSAGES[code][0]);
   console.error('Database error', error.message);
-  return json(req, { error: 'Something went wrong on our side. Please try again or call +91 90200 04000.' }, 500);
+  return json(req, { error: 'Something went wrong on our side. Please try again or call +91 91431 40300.' }, 500);
 }

@@ -6,7 +6,7 @@
       <span class="kicker">For diagnostic labs</span>
       <h1>Get home-collection orders from your area</h1>
       <p class="lead">Register your lab with MicroCheck. Once we verify your documents, bookings from the PIN codes you cover come straight to your lab dashboard. Your phlebotomists collect, your lab tests, and we deliver the report and handle payments.</p>
-      <div class="acts"><a class="btn btn-navy" href="#register">Register your lab</a><a class="btn btn-ghost" href="https://wa.me/919020004000?text=I%20run%20a%20lab%20and%20want%20to%20know%20about%20MicroCheck%20partnership" target="_blank" rel="noopener noreferrer">Talk to our partner team</a></div>
+      <div class="acts"><a class="btn btn-navy" href="#register">Register your lab</a><a class="btn btn-ghost" href="https://wa.me/919143140300?text=I%20run%20a%20lab%20and%20want%20to%20know%20about%20MicroCheck%20partnership" target="_blank" rel="noopener noreferrer">Talk to our partner team</a></div>
     </div>
   </div>
 </section>
@@ -94,7 +94,7 @@
           <i><svg width="30" height="30"><use href="#i-check"/></svg></i>
           <h2>Application received</h2>
           <p>Reference <b id="labRef"></b>. Our partner team will call you within 2 working days to verify your documents. Once approved, you'll get your lab dashboard login.</p>
-          <a class="btn btn-green" id="labWa" href="https://wa.me/919020004000" target="_blank" rel="noopener noreferrer"><svg width="16" height="16"><use href="#i-chat"/></svg>Send summary on WhatsApp</a>
+          <a class="btn btn-green" id="labWa" href="https://wa.me/919143140300" target="_blank" rel="noopener noreferrer"><svg width="16" height="16"><use href="#i-chat"/></svg>Send summary on WhatsApp</a>
           <small style="color:var(--ink-2)">Online submission goes live with the partner dashboard. Until then, please send the summary on WhatsApp so our team gets your details.</small>
         </div>
       </div>
@@ -146,7 +146,7 @@
       '\nPathologist: ' + d.get('pathologist') + ' (' + d.get('pathReg') + ')\nGSTIN: ' + (d.get('gst') || '-') + '\nPIN codes: ' + d.get('pins') + '\nTests: ' + d.get('tests') + ' · Report time: ' + d.get('tat') +
       '\nSlots: ' + slots + '\nPhlebotomists: ' + d.get('phlebos') + ' · Daily capacity: ' + (d.get('capacity') || '-') + '\n(Documents and bank details to be shared on request.)';
     document.getElementById('labRef').textContent = ref;
-    document.getElementById('labWa').href = 'https://wa.me/919020004000?text=' + encodeURIComponent(text);
+    document.getElementById('labWa').href = 'https://wa.me/919143140300?text=' + encodeURIComponent(text);
     cur = 4; done = 4; draw(); form.scrollIntoView({ block: 'start' });
   });
   document.getElementById('labBack').addEventListener('click', function () { if (cur > 0) { cur--; draw(); } });

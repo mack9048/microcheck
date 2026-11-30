@@ -138,7 +138,7 @@
     var k = openKey, d = CATS[k], name = d.label.toLowerCase();
     var list = PACKAGES.filter(function (p) { return p.cat === k; }).slice(0, 3);
     $('megaBox').innerHTML = '<div class="mega-why" style="--c:' + d.c + '"><h3>Why ' + esc(name) + ' checkups matter</h3><ul>' + WHY[k].map(function (w) { return '<li><svg width="16" height="16"><use href="#i-check"/></svg>' + esc(w) + '</li>'; }).join('') + '</ul>' +
-      '<a class="btn" href="tel:+919020004000">Talk to a health advisor <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>' +
+      '<a class="btn" href="tel:+919143140300">Talk to a health advisor <svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>' +
       '<div class="mega-pk"><div class="row"><h3>Preventive packages for ' + esc(name) + '</h3><button class="all" type="button" data-f="' + k + '">View all →</button></div><div class="mini-grid">' + list.map(mini).join('') + '</div></div>';
   }
   function openMenu(k) {
@@ -193,7 +193,7 @@
     if (!cart.length) return;
     var t = totals(), name = $('cName').value.trim(), ph = $('cPhone').value.trim();
     var msg = 'Hi MicroCheck, I want to book a home sample collection.\n\nTests:\n' + cart.map(function (id) { var p = byId(id); return '• ' + p.name + ' (' + inr(p.price) + ')'; }).join('\n') + '\n\nTotal after 10% online discount: ' + inr(t.pay) + '\nDistrict: ' + $('city').value + (name ? '\nName: ' + name : '') + (ph ? '\nMobile: ' + ph : '');
-    $('waBook').href = 'https://wa.me/919020004000?text=' + encodeURIComponent(msg);
+    $('waBook').href = 'https://wa.me/919143140300?text=' + encodeURIComponent(msg);
   }
   function renderAll() { renderShelf(); renderCart(); if (!$('results').hidden) renderResults(); if (openKey) renderMega(); }
   document.addEventListener('click', function (e) {
@@ -217,7 +217,7 @@
     if (!v) { $('results').hidden = true; return; }
     var hits = PACKAGES.filter(function (p) { return (p.name + ' ' + p.inc.join(' ') + ' ' + p.cat).toLowerCase().indexOf(v) > -1; });
     $('results').innerHTML = hits.length ? hits.map(function (p) { return '<div class="res"><div><b>' + esc(p.name) + '</b><small>' + p.tests + (p.tests === 1 ? ' test' : ' tests') + ' · report in ' + p.tat + ' hrs</small></div><div class="res-r"><b>' + inr(p.price) + '</b>' + addBtn(p, true) + '</div></div>'; }).join('')
-      : '<div class="res-empty">No match for “' + esc(q.value) + '”. Call +91 90200 04000 and we will find the right test.</div>';
+      : '<div class="res-empty">No match for “' + esc(q.value) + '”. Call +91 91431 40300 and we will find the right test.</div>';
     $('results').hidden = false;
   }
   q.addEventListener('input', renderResults);
@@ -238,7 +238,7 @@
     var m = $('cbPhone').value.replace(/\D/g, ''); if (m.length === 12 && m.indexOf('91') === 0) m = m.slice(2);
     var msg = $('cbMsg'); msg.hidden = false;
     if (m.length !== 10) { msg.textContent = 'Enter a 10-digit mobile number.'; $('cbPhone').focus(); return; }
-    msg.innerHTML = 'One more step: <a href="https://wa.me/919020004000?text=' + encodeURIComponent('Please call me back on +91 ' + m + ' about a lab test booking.') + '" target="_blank" rel="noopener noreferrer">send the callback request on WhatsApp</a> and an advisor will call +91 ' + m + '.';
+    msg.innerHTML = 'One more step: <a href="https://wa.me/919143140300?text=' + encodeURIComponent('Please call me back on +91 ' + m + ' about a lab test booking.') + '" target="_blank" rel="noopener noreferrer">send the callback request on WhatsApp</a> and an advisor will call +91 ' + m + '.';
   });
 
   // Video reviews.
@@ -358,7 +358,7 @@
   $('nextClubs').innerHTML = NEXT_CLUBS.map(function (c) {
     var ic = c.img ? '<img src="' + c.img + '" alt="" width="30" height="30">' : '<svg width="22" height="22"><use href="#' + c.icon + '"/></svg>';
     return '<div class="nc" style="--cf:' + c.cf + '"><span class="soon">Coming soon</span><i>' + ic + '</i><b>' + esc(c.name) + '</b><p>' + esc(c.text) + '</p>' +
-      '<a class="btn btn-sm" href="https://wa.me/919020004000?text=' + encodeURIComponent('Please notify me when the ' + c.name + ' opens.') + '" target="_blank" rel="noopener noreferrer">Notify me</a></div>';
+      '<a class="btn btn-sm" href="https://wa.me/919143140300?text=' + encodeURIComponent('Please notify me when the ' + c.name + ' opens.') + '" target="_blank" rel="noopener noreferrer">Notify me</a></div>';
   }).join('');
   $('news').addEventListener('submit', function (e) { e.preventDefault(); toast('Thanks! You are subscribed.'); this.reset(); });
   $('yr').textContent = new Date().getFullYear();
